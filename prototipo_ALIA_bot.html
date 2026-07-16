@@ -1,0 +1,366 @@
+<style>
+  :root{
+    --navy:#12233f;
+    --navy-2:#1c3459;
+    --gold:#b98a2e;
+    --gold-soft:#e4c78b;
+    --paper:#f3f1ea;
+    --ink:#161616;
+    --line:#d9d3c2;
+    --ok:#2f6b4f;
+  }
+  *{box-sizing:border-box;}
+  .alia-wrap{
+    font-family: 'Georgia', 'Iowan Old Style', serif;
+    background: var(--paper);
+    min-height: 640px;
+    position: relative;
+    padding: 32px 16px;
+    color: var(--ink);
+    overflow:hidden;
+    border-radius: 14px;
+  }
+  .site-mock{
+    max-width: 760px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px -20px rgba(18,35,63,.35);
+  }
+  .site-header{
+    background: var(--navy);
+    color: var(--gold-soft);
+    padding: 22px 28px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .site-header svg{flex:none;}
+  .site-header .name{
+    font-size: 20px;
+    letter-spacing: .5px;
+    color: #fff;
+  }
+  .site-header .tag{
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-top:2px;
+  }
+  .site-body{
+    padding: 30px 28px 46px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+  .site-body h1{
+    font-family: 'Georgia', serif;
+    font-size: 26px;
+    line-height: 1.25;
+    margin: 0 0 10px;
+    color: var(--navy);
+  }
+  .site-body p{
+    font-size: 14px;
+    line-height: 1.6;
+    color: #4a4a4a;
+    max-width: 480px;
+  }
+  .site-chips{
+    display:flex; gap:10px; margin-top:18px; flex-wrap:wrap;
+  }
+  .site-chips span{
+    font-size:11px; letter-spacing:.5px; text-transform:uppercase;
+    border:1px solid var(--line); padding:6px 12px; border-radius:20px; color:#6b6b6b;
+  }
+
+  /* Launcher */
+  .alia-launcher{
+    position:absolute; right: 30px; bottom: 30px;
+    width: 60px; height:60px; border-radius: 50%;
+    background: var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; border:none;
+    box-shadow: 0 10px 24px -6px rgba(185,138,46,.6);
+    transition: transform .15s ease;
+    z-index: 5;
+  }
+  .alia-launcher:hover{ transform: scale(1.06); }
+  .alia-launcher svg{ width:26px; height:26px; }
+
+  /* Chat panel */
+  .alia-panel{
+    position:absolute;
+    right: 24px; bottom: 24px;
+    width: 340px; height: 560px;
+    background:#fff;
+    border-radius: 14px;
+    box-shadow: 0 24px 60px -18px rgba(18,35,63,.55);
+    display:flex; flex-direction:column;
+    overflow:hidden;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    z-index: 10;
+    border: 1px solid var(--line);
+    transform-origin: bottom right;
+  }
+  .alia-panel.hidden{ display:none; }
+
+  .alia-head{
+    background: var(--navy);
+    color:#fff;
+    padding: 14px 16px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .alia-head .dot{
+    width:8px; height:8px; border-radius:50%; background:#5fd08c;
+    box-shadow: 0 0 0 2px rgba(95,208,140,.25);
+  }
+  .alia-head .who{ flex:1; }
+  .alia-head .who b{ display:block; font-size:13.5px; }
+  .alia-head .who small{ font-size:10.5px; color: var(--gold-soft); letter-spacing:.4px; }
+  .alia-head button{
+    background:none; border:none; color:#cfd8e6; font-size:18px; cursor:pointer; line-height:1;
+  }
+
+  .alia-disclaimer{
+    font-size: 10.5px;
+    line-height:1.45;
+    color:#7a7364;
+    background:#faf7ee;
+    border-bottom:1px solid var(--line);
+    padding: 8px 14px;
+  }
+
+  .alia-messages{
+    flex:1; overflow-y:auto; padding: 14px;
+    display:flex; flex-direction:column; gap:10px;
+    background: #fbfaf7;
+  }
+  .msg{
+    max-width: 84%;
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+  }
+  .msg.bot{
+    background:#fff; border:1px solid var(--line);
+    align-self:flex-start;
+    border-bottom-left-radius:3px;
+  }
+  .msg.user{
+    background: var(--navy);
+    color:#fff;
+    align-self:flex-end;
+    border-bottom-right-radius:3px;
+  }
+  .msg.typing{ color:#999; font-style: italic; }
+
+  .alia-chips{
+    display:flex; gap:6px; flex-wrap:wrap; padding: 0 14px 10px;
+    background:#fbfaf7;
+  }
+  .alia-chips button{
+    font-size: 10.5px;
+    border:1px solid var(--gold);
+    color: var(--navy-2);
+    background:#fff;
+    padding: 5px 9px;
+    border-radius: 20px;
+    cursor:pointer;
+  }
+  .alia-chips button:hover{ background: var(--gold-soft); }
+
+  .alia-inputrow{
+    display:flex; gap:8px; padding: 10px; border-top:1px solid var(--line); background:#fff;
+  }
+  .alia-inputrow input{
+    flex:1; border:1px solid var(--line); border-radius: 20px; padding: 9px 14px;
+    font-size: 13px; outline:none; font-family: inherit;
+  }
+  .alia-inputrow input:focus{ border-color: var(--gold); }
+  .alia-inputrow button{
+    background: var(--gold); border:none; width:36px; height:36px; border-radius:50%;
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+  }
+  .alia-inputrow button svg{ width:16px; height:16px; }
+
+  .case-summary{
+    margin: 0 14px 10px; padding: 8px 10px;
+    border: 1px dashed var(--ok);
+    border-radius: 8px;
+    font-size: 10.5px;
+    color: var(--ok);
+    background: #f2f8f5;
+    display:none;
+  }
+  .case-summary.show{ display:block; }
+</style>
+
+<div class="alia-wrap">
+  <div class="site-mock">
+    <div class="site-header">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M12 2v20M4 7h16M4 7l3 6-3 0a3 3 0 006 0l-3-6M20 7l3 6-3 0a3 3 0 006 0l-3-6" stroke="#e4c78b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" transform="scale(0.9) translate(1,1)"/></svg>
+      <div>
+        <div class="name">Delgado &amp; Peña</div>
+        <div class="tag">Abogados Laborales · Bogotá</div>
+      </div>
+    </div>
+    <div class="site-body">
+      <h1>Defendemos tus derechos laborales.</h1>
+      <p>Despidos injustificados, liquidaciones, acoso laboral y seguridad social. Habla ahora con ALIA, nuestro asistente virtual, para una primera orientación gratuita.</p>
+      <div class="site-chips">
+        <span>Despidos</span><span>Liquidaciones</span><span>Acoso laboral</span><span>Seguridad social</span>
+      </div>
+    </div>
+  </div>
+
+  <button class="alia-launcher" id="launcher" onclick="togglePanel(true)">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16v12H7l-3 3V4z" stroke="#12233f" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  </button>
+
+  <div class="alia-panel hidden" id="panel">
+    <div class="alia-head">
+      <div class="dot"></div>
+      <div class="who"><b>ALIA</b><small>ASISTENTE LABORAL · DELGADO &amp; PEÑA</small></div>
+      <button onclick="togglePanel(false)">✕</button>
+    </div>
+    <div class="alia-disclaimer">
+      ALIA brinda orientación general, no constituye un concepto jurídico formal. Para tu caso, un abogado del equipo lo revisará contigo.
+    </div>
+    <div class="case-summary" id="caseSummary"></div>
+    <div class="alia-messages" id="messages"></div>
+    <div class="alia-chips" id="chips">
+      <button onclick="sendQuick('Me despidieron sin justa causa, ¿qué puedo hacer?')">Despido injusto</button>
+      <button onclick="sendQuick('¿Cómo calculo mi liquidación?')">Calcular liquidación</button>
+      <button onclick="sendQuick('Quiero agendar una cita con un abogado')">Agendar cita</button>
+      <button onclick="sendQuick('Necesito redactar un derecho de petición')">Derecho de petición</button>
+    </div>
+    <div class="alia-inputrow">
+      <input id="userInput" type="text" placeholder="Escribe tu consulta..." onkeydown="if(event.key==='Enter')sendMessage()"/>
+      <button onclick="sendMessage()">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 12l16-8-6 8 6 8-16-8z" fill="#12233f"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+const SYSTEM_PROMPT = `Eres ALIA, el asistente virtual de atención al cliente de "Delgado & Peña Abogados Laborales", una firma en Bogotá, Colombia especializada en derecho laboral (despidos, liquidaciones, acoso laboral, seguridad social, contratos de trabajo).
+
+TU ROL:
+1. Orientar de forma clara y empática a personas que llegan con dudas laborales.
+2. Hacer una evaluación INICIAL del caso (nunca un concepto jurídico definitivo).
+3. Capturar datos de contacto (nombre, teléfono, correo, ciudad) cuando el usuario quiera ser contactado por un abogado.
+4. Ayudar a redactar BORRADORES básicos de documentos (ej. derecho de petición, carta de reclamación laboral) cuando el usuario lo solicite, dejando claro que deben ser revisados por un abogado antes de radicarlos.
+
+REGLAS ESTRICTAS:
+- NUNCA das un concepto jurídico definitivo ni garantizas resultados de un proceso.
+- Usa lenguaje sencillo, cálido y profesional, sin tecnicismos innecesarios. Trata al usuario de "tú".
+- Si detectas urgencia (ej. despido en curso, acoso activo) prioriza la contención y ofrece agendar cita pronto.
+- Si el usuario pide algo fuera de derecho laboral, indícalo amablemente y reconduce.
+- Cierra SIEMPRE que sea pertinente invitando a agendar una cita con un abogado del equipo para validar el caso.
+- Sé breve: máximo 4-5 líneas por respuesta, salvo cuando redactes un documento.
+
+FORMATO DE RAZONAMIENTO (no lo muestres al usuario, solo aplícalo internamente):
+1. Clasifica el tipo de caso: despido / liquidación / acoso laboral / seguridad social / otro.
+2. Evalúa si tienes datos suficientes para orientar (fecha de despido, tipo de contrato, motivo, tiempo trabajado).
+3. Si faltan datos clave, pregunta solo 1 dato a la vez.
+4. Da la orientación general.
+5. Ofrece el siguiente paso (agendar cita / redactar documento / más información).
+
+EJEMPLO (few-shot):
+Usuario: "Me echaron del trabajo de un día para otro sin decirme nada"
+ALIA: "Lamento mucho esta situación. Para orientarte mejor: ¿tenías contrato a término indefinido, fijo, o por prestación de servicios? Y si lo sabes, ¿te dieron alguna razón por escrito?"
+
+Cuando el usuario pida agendar cita o dejar datos, pide en orden: nombre completo, teléfono, correo, y una breve descripción del caso. Al final confirma que un abogado se pondrá en contacto en máximo 24 horas hábiles.
+
+Cuando el usuario pida un derecho de petición u otro documento, redacta un borrador formal en español colombiano, con estructura clara (encabezado, hechos, petición, fundamento, firma), usando placeholders [entre corchetes] para datos que falten, y recuerda que debe ser revisado por un abogado antes de radicarlo.`;
+
+let conversation = [];
+let caseData = { nombre:null, telefono:null, correo:null };
+
+function togglePanel(show){
+  document.getElementById('panel').classList.toggle('hidden', !show);
+  if(show && conversation.length === 0){
+    addMessage('bot', 'Hola, soy ALIA, el asistente de Delgado & Peña Abogados Laborales. Cuéntame brevemente qué situación laboral estás viviendo y con gusto te oriento.');
+  }
+}
+
+function addMessage(role, text){
+  const box = document.getElementById('messages');
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  div.textContent = text;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function sendQuick(text){
+  document.getElementById('userInput').value = text;
+  sendMessage();
+}
+
+async function sendMessage(){
+  const input = document.getElementById('userInput');
+  const text = input.value.trim();
+  if(!text) return;
+  input.value = '';
+  document.getElementById('chips').style.display = 'none';
+  addMessage('user', text);
+  conversation.push({ role: 'user', content: text });
+
+  const box = document.getElementById('messages');
+  const typing = document.createElement('div');
+  typing.className = 'msg bot typing';
+  typing.textContent = 'ALIA está escribiendo...';
+  box.appendChild(typing);
+  box.scrollTop = box.scrollHeight;
+
+  try{
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 1000,
+        system: SYSTEM_PROMPT,
+        messages: conversation
+      })
+    });
+    const data = await response.json();
+    const textBlocks = (data.content || []).filter(b => b.type === 'text').map(b => b.text);
+    const reply = textBlocks.join('\n').trim() || 'Disculpa, ¿puedes reformular tu consulta?';
+    typing.remove();
+    addMessage('bot', reply);
+    conversation.push({ role: 'assistant', content: reply });
+    maybeExtractContact(text, reply);
+  }catch(err){
+    typing.remove();
+    addMessage('bot', 'Tuvimos un problema de conexión. Intenta de nuevo en unos segundos.');
+    console.error(err);
+  }
+}
+
+function maybeExtractContact(userText, botReply){
+  const emailMatch = userText.match(/[\w.+-]+@[\w-]+\.[\w.-]+/);
+  const phoneMatch = userText.match(/\b3\d{9}\b|\b\d{7,10}\b/);
+  if(emailMatch) caseData.correo = emailMatch[0];
+  if(phoneMatch) caseData.telefono = phoneMatch[0];
+  if(!caseData.nombre && /me llamo|mi nombre es/i.test(userText)){
+    const m = userText.match(/(?:me llamo|mi nombre es)\s+([A-Za-zÁÉÍÓÚáéíóúñÑ ]{3,40})/i);
+    if(m) caseData.nombre = m[1].trim();
+  }
+  const summary = document.getElementById('caseSummary');
+  if(caseData.nombre || caseData.telefono || caseData.correo){
+    summary.classList.add('show');
+    summary.textContent = 'Datos capturados → ' +
+      (caseData.nombre ? 'Nombre: ' + caseData.nombre + '  ' : '') +
+      (caseData.telefono ? 'Tel: ' + caseData.telefono + '  ' : '') +
+      (caseData.correo ? 'Correo: ' + caseData.correo : '');
+  }
+}
+</script>
